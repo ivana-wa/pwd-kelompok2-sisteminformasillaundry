@@ -6,13 +6,16 @@ require_once "auth.php";
 <head>
     <meta charset="UTF-8">
     <title>Tambah Pelanggan</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <header><h1>Sistem Informasi Laundry</h1></header>
     <nav>
         <a href="pelanggan_data.php">Data Pelanggan</a>
         <a href="pelanggan_form.php">Tambah Pelanggan</a>
+        <form class="inline" action="logout.php" method="post">
+            <button type="submit">Logout</button>
+        </form>
     </nav>
     <main>
         <h2>Tambah Pelanggan</h2>
