@@ -1,4 +1,5 @@
 <?php
+// Memastikan halaman hanya bisa diakses oleh user yang sudah login
 require_once "auth.php";
 ?>
 <!DOCTYPE html>
@@ -6,13 +7,15 @@ require_once "auth.php";
 <head>
     <meta charset="UTF-8">
     <title>Tambah Pelanggan</title>
-    <link rel="stylesheet" href="css/style.css">
+    <!-- Sesuaikan dengan lokasi file CSS di repo (misal: css/style.css bila ada di folder css) -->
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header><h1>Sistem Informasi Laundry</h1></header>
+    <header><h1>Laundry Bersih Kilat</h1></header>
     <nav>
         <a href="pelanggan_data.php">Data Pelanggan</a>
-        <a href="pelanggan_form.php">Tambah Pelanggan</a>
+        <!-- Disamakan ke form_pelanggan.php agar tidak 404 -->
+        <a href="form_pelanggan.php">Tambah Pelanggan</a>
         <form class="inline" action="logout.php" method="post">
             <button type="submit">Logout</button>
         </form>
@@ -33,6 +36,6 @@ require_once "auth.php";
             <button type="submit">Simpan</button>
         </form>
     </main>
-    <footer><p>Sistem Informasi Laundry</p></footer>
+    <footer><p>&copy; 2026 Laundry Bersih Kilat</p></footer>
 </body>
 </html>
