@@ -16,7 +16,7 @@ $koneksi = mysqli_connect($host, $username, $password, $database);
 
 // Memeriksa koneksi
 if (!$koneksi) {
-die("Koneksi gagal: " . htmlspecialchars(mysqli_connect_error()));
+    die("Koneksi gagal: " . htmlspecialchars(mysqli_connect_error()));
 }
 
 // Mengatur karakter agar huruf dan simbol tersimpan dengan benar
