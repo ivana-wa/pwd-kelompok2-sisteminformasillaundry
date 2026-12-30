@@ -3,6 +3,18 @@ require_once "koneksi.php";
 
 $query = "SELECT id_layanan, nama_layanan, harga FROM layanan ORDER BY id_layanan ASC";
 $hasil = mysqli_query($koneksi, $query);
+
+$status = isset($_GET["status"]) ? $_GET["status"] : "";
+$pesan = "";
+if ($status === "tambah_sukses") {
+    $pesan = "Data layanan berhasil ditambahkan.";
+} elseif ($status === "edit_sukses") {
+    $pesan = "Data layanan berhasil diperbarui.";
+} elseif ($status === "hapus_sukses") {
+    $pesan = "Data layanan berhasil dihapus.";
+} elseif ($status === "hapus_gagal") {
+    $pesan = "Data layanan gagal dihapus.";
+}
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -24,6 +36,11 @@ $hasil = mysqli_query($koneksi, $query);
     <main>
         <section>
             <h2>Daftar Layanan Laundry</h2>
+
+            <?php if ($pesan !== ""): ?>
+                <p><?= htmlspecialchars($pesan); ?></p>
+            <?php endif; ?>
+
             <a href="form_layanan.php">Tambah Layanan</a>
 
             <table>
@@ -43,7 +60,13 @@ $hasil = mysqli_query($koneksi, $query);
                                 <td><?= $no++; ?></td>
                                 <td><?= htmlspecialchars($baris["nama_layanan"]); ?></td>
                                 <td>Rp <?= number_format($baris["harga"], 0, ",", "."); ?></td>
-                                <td>-</td>
+                                <td>
+                                    <a href="edit_layanan.php?id=<?= urlencode($baris["id_layanan"]); ?>">Edit</a>
+                                    <form action="hapus_layanan.php" method="POST" class="form-hapus">
+                                        <input type="hidden" name="id_layanan" value="<?= htmlspecialchars($baris["id_layanan"]); ?>">
+                                        <button type="submit">Hapus</button>
+                                    </form>
+                                </td>
                             </tr>
                         <?php endwhile; ?>
                         <?php mysqli_free_result($hasil); ?>
